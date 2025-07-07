@@ -1,0 +1,41 @@
+C:\Users\fangzhaobo\.conda\envs\pytorch\python.exe D:\py\DAG-MDAN\seed\classify-C1C4-C6-T1\train.py
+Epoch 1/30 | Train Loss=1.5392 Acc=0.3968 Prec=0.1323 Rec=0.3333 Spec=0.6667 AUC=0.5629 | Val   Loss=1.0837 Acc=0.3968 Prec=0.1323 Rec=0.3333 Spec=0.6667 AUC=0.7585
+Saved best_model.pth
+Epoch 2/30 | Train Loss=0.8175 Acc=0.8063 Prec=0.5471 Rec=0.6386 Spec=0.8923 AUC=0.8598 | Val   Loss=0.9121 Acc=0.5651 Prec=0.4924 Rec=0.4595 Spec=0.7596 AUC=0.8542
+Saved best_model.pth
+Epoch 3/30 | Train Loss=0.5634 Acc=0.7921 Prec=0.8599 Rec=0.6333 Spec=0.8824 AUC=0.9199 | Val   Loss=0.7282 Acc=0.7206 Prec=0.7216 Rec=0.5879 Spec=0.8462 AUC=0.9072
+Saved best_model.pth
+Epoch 4/30 | Train Loss=0.4387 Acc=0.7921 Prec=0.8595 Rec=0.6353 Spec=0.8824 AUC=0.9406 | Val   Loss=0.7204 Acc=0.6667 Prec=0.8437 Rec=0.5740 Spec=0.8156 AUC=0.9152
+Epoch 5/30 | Train Loss=0.4099 Acc=0.8302 Prec=0.8880 Rec=0.6773 Spec=0.9049 AUC=0.9573 | Val   Loss=0.7332 Acc=0.6952 Prec=0.7806 Rec=0.6789 Spec=0.8354 AUC=0.9037
+Epoch 6/30 | Train Loss=0.3295 Acc=0.8000 Prec=0.8654 Rec=0.6440 Spec=0.8871 AUC=0.9571 | Val   Loss=0.7125 Acc=0.6857 Prec=0.7250 Rec=0.7057 Spec=0.8381 AUC=0.9065
+Epoch 7/30 | Train Loss=0.3223 Acc=0.8635 Prec=0.8939 Rec=0.8073 Spec=0.9214 AUC=0.9723 | Val   Loss=0.5550 Acc=0.8032 Prec=0.7924 Rec=0.8158 Spec=0.9014 AUC=0.9453
+Saved best_model.pth
+Epoch 8/30 | Train Loss=0.2668 Acc=0.9095 Prec=0.9181 Rec=0.8860 Spec=0.9488 AUC=0.9807 | Val   Loss=0.5641 Acc=0.7556 Prec=0.7375 Rec=0.7832 Spec=0.8838 AUC=0.9358
+Epoch 9/30 | Train Loss=0.2310 Acc=0.9460 Prec=0.9254 Rec=0.9407 Spec=0.9740 AUC=0.9949 | Val   Loss=0.7232 Acc=0.5619 Prec=0.6067 Rec=0.6451 Spec=0.7955 AUC=0.8680
+Epoch 10/30 | Train Loss=0.2031 Acc=0.8952 Prec=0.8893 Rec=0.9100 Spec=0.9453 AUC=0.9912 | Val   Loss=0.3582 Acc=0.8603 Prec=0.8333 Rec=0.8630 Spec=0.9320 AUC=0.9763
+Saved best_model.pth
+Epoch 11/30 | Train Loss=0.1788 Acc=0.9159 Prec=0.9080 Rec=0.9293 Spec=0.9563 AUC=0.9946 | Val   Loss=0.5017 Acc=0.7460 Prec=0.7431 Rec=0.7855 Spec=0.8900 AUC=0.9575
+Epoch 12/30 | Train Loss=0.1620 Acc=0.9127 Prec=0.9383 Rec=0.9067 Spec=0.9484 AUC=0.9886 | Val   Loss=0.4268 Acc=0.7778 Prec=0.7825 Rec=0.8099 Spec=0.9046 AUC=0.9746
+Epoch 13/30 | Train Loss=0.1774 Acc=0.9143 Prec=0.9273 Rec=0.9220 Spec=0.9511 AUC=0.9913 | Val   Loss=0.3641 Acc=0.8508 Prec=0.8235 Rec=0.8675 Spec=0.9284 AUC=0.9742
+Epoch 14/30 | Train Loss=0.1629 Acc=0.8825 Prec=0.9141 Rec=0.8553 Spec=0.9313 AUC=0.9791 | Val   Loss=0.3292 Acc=0.8952 Prec=0.8796 Rec=0.8829 Spec=0.9457 AUC=0.9809
+Saved best_model.pth
+Epoch 15/30 | Train Loss=0.1247 Acc=0.8952 Prec=0.8996 Rec=0.9060 Spec=0.9425 AUC=0.9914 | Val   Loss=0.4134 Acc=0.7714 Prec=0.7541 Rec=0.8111 Spec=0.8952 AUC=0.9602
+Epoch 16/30 | Train Loss=0.1600 Acc=0.9603 Prec=0.9364 Rec=0.9667 Spec=0.9833 AUC=0.9990 | Val   Loss=0.8807 Acc=0.4635 Prec=0.5966 Rec=0.5785 Spec=0.7368 AUC=0.8382
+Epoch 17/30 | Train Loss=0.1149 Acc=0.9476 Prec=0.9322 Rec=0.9560 Spec=0.9744 AUC=0.9985 | Val   Loss=0.7888 Acc=0.5143 Prec=0.6151 Rec=0.6174 Spec=0.7634 AUC=0.8651
+Epoch 18/30 | Train Loss=0.1234 Acc=0.8746 Prec=0.9084 Rec=0.8447 Spec=0.9266 AUC=0.9819 | Val   Loss=0.3202 Acc=0.8698 Prec=0.8484 Rec=0.8870 Spec=0.9390 AUC=0.9851
+Epoch 19/30 | Train Loss=0.1098 Acc=0.9238 Prec=0.9436 Rec=0.9080 Spec=0.9553 AUC=0.9913 | Val   Loss=0.6101 Acc=0.6190 Prec=0.6542 Rec=0.6969 Spec=0.8191 AUC=0.9109
+Epoch 20/30 | Train Loss=0.1017 Acc=0.9492 Prec=0.9521 Rec=0.9393 Spec=0.9715 AUC=0.9974 | Val   Loss=1.0644 Acc=0.4444 Prec=0.5850 Rec=0.5630 Spec=0.7282 AUC=0.8246
+Epoch 21/30 | Train Loss=0.1510 Acc=0.8619 Prec=0.8994 Rec=0.8700 Spec=0.9193 AUC=0.9851 | Val   Loss=0.4760 Acc=0.7683 Prec=0.7689 Rec=0.8025 Spec=0.8986 AUC=0.9669
+Epoch 22/30 | Train Loss=0.0961 Acc=0.8952 Prec=0.8920 Rec=0.9120 Spec=0.9449 AUC=0.9940 | Val   Loss=0.8090 Acc=0.5778 Prec=0.6194 Rec=0.6576 Spec=0.8039 AUC=0.8697
+Epoch 23/30 | Train Loss=0.1176 Acc=0.8524 Prec=0.8478 Rec=0.8760 Spec=0.9260 AUC=0.9952 | Val   Loss=1.0923 Acc=0.4381 Prec=0.5397 Rec=0.5517 Spec=0.7361 AUC=0.7987
+Epoch 24/30 | Train Loss=0.1267 Acc=0.8810 Prec=0.8804 Rec=0.9000 Spec=0.9373 AUC=0.9947 | Val   Loss=0.8426 Acc=0.5619 Prec=0.6058 Rec=0.6483 Spec=0.7981 AUC=0.8562
+Epoch 25/30 | Train Loss=0.1110 Acc=0.9127 Prec=0.8958 Rec=0.9267 Spec=0.9573 AUC=0.9985 | Val   Loss=1.1633 Acc=0.3968 Prec=0.5367 Rec=0.5216 Spec=0.7119 AUC=0.7973
+Epoch 26/30 | Train Loss=0.0919 Acc=0.8873 Prec=0.8889 Rec=0.9053 Spec=0.9398 AUC=0.9933 | Val   Loss=0.7878 Acc=0.5524 Prec=0.6161 Rec=0.6400 Spec=0.7874 AUC=0.8665
+Epoch 27/30 | Train Loss=0.1041 Acc=0.9159 Prec=0.9030 Rec=0.9293 Spec=0.9576 AUC=0.9973 | Val   Loss=1.2721 Acc=0.3333 Prec=0.5085 Rec=0.4717 Spec=0.6807 AUC=0.7788
+Epoch 28/30 | Train Loss=0.0898 Acc=0.9222 Prec=0.9174 Rec=0.9347 Spec=0.9588 AUC=0.9956 | Val   Loss=1.2575 Acc=0.3587 Prec=0.5338 Rec=0.4936 Spec=0.6898 AUC=0.7852
+Epoch 29/30 | Train Loss=0.0940 Acc=0.9238 Prec=0.9059 Rec=0.9360 Spec=0.9630 AUC=0.9984 | Val   Loss=1.3834 Acc=0.3143 Prec=0.5013 Rec=0.4569 Spec=0.6712 AUC=0.7651
+Epoch 30/30 | Train Loss=0.0894 Acc=0.8778 Prec=0.8675 Rec=0.8973 Spec=0.9390 AUC=0.9951 | Val   Loss=1.2076 Acc=0.3746 Prec=0.5218 Rec=0.5035 Spec=0.7021 AUC=0.7952
+Training Metrics -> Acc=0.8825, Prec=0.9141, Recall=0.8553, Spec=0.9313, AUC=0.9791
+No test sets provided.
+
+Process finished with exit code 0
