@@ -38,7 +38,7 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, \
 TARGET_LEN = 50000
 NUM_SEG    = 50
 SEG_LEN    = math.ceil(TARGET_LEN / NUM_SEG)
-OFFSET     = 5000  # 取尾部 OFFSET=5000，再往前裁剪 TARGET_LEN
+OFFSET     = 10000  # 取尾部 OFFSET=5000，再往前裁剪 TARGET_LEN
 
 
 def set_seed(seed=42):
@@ -80,7 +80,7 @@ def preprocess_signal(data, fs):
     """
     out = data.copy()
     # 1) 低通滤波：力 + AE
-    b_lp, a_lp = design_butter('lowpass', 200, fs, order=4)
+    b_lp, a_lp = design_butter('lowpass', 1600, fs, order=4)
     for ch in [0, 1, 2]:
         out[:, ch] = filtfilt(b_lp, a_lp, out[:, ch])
     # 2) 带通滤波：振动
@@ -379,7 +379,7 @@ def compute_metrics(model, loader, device):
 
 # ------------------ 主函数 ------------------
 def main():
-    set_seed(6)
+    set_seed(66)
     parser = argparse.ArgumentParser(
         description="Hierarchical DS-TCN PHM2010 三分类 Tool Wear Prediction")
     parser.add_argument("--base_path",  type=str, default=r"D:\\phm2010_dataset")

@@ -1,59 +1,53 @@
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
-import matplotlib as mpl
 
-# 设置全局字体为Arial
+# 全局样式
 plt.rcParams['font.family'] = 'Arial'
-
-# 增大所有文本的默认大小
 plt.rcParams['font.size'] = 18
-plt.rcParams['axes.titlesize'] = 18
 plt.rcParams['axes.labelsize'] = 18
 plt.rcParams['xtick.labelsize'] = 18
 plt.rcParams['ytick.labelsize'] = 18
 plt.rcParams['legend.fontsize'] = 18
 
-# 读取三个CSV文件
 file_names = ['c1_wear.csv', 'c4_wear.csv', 'c6_wear.csv']
 labels = ['C1', 'C4', 'C6']
-colors = ['#DA4242','#B3D29A','#5997CA']
 
-plt.figure(figsize=(10, 6))
+# 采用 MATLAB 调色板：蓝(#0072BD)、黄(#EDB120)、绿(#77AC30)
+# colors = {'C1': '#0072BD', 'C4': '#EDB120', 'C6': '#77AC30'}
+colors = {'C1': '#0072B2', 'C4': '#E69F00', 'C6': '#009E73'}
+fig, ax = plt.subplots(figsize=(12, 7))
 
-for i, (file_name, label, color) in enumerate(zip(file_names, labels, colors)):
-    try:
-        # 读取CSV文件
-        df = pd.read_csv(file_name)
+# 仅线条，不要 marker
+for file_name, label in zip(file_names, labels):
+    df = pd.read_csv(file_name)
+    df['avg_flute'] = df[['flute_1', 'flute_2', 'flute_3']].mean(axis=1)
+    ax.plot(df['cut'], df['avg_flute'], label=label, color=colors[label], linewidth=5.0)
 
-        # 确保有需要的列
-        if 'cut' in df.columns and 'flute_1' in df.columns and 'flute_2' in df.columns and 'flute_3' in df.columns:
-            # 计算flute_1, flute_2, flute_3的平均值
-            df['avg_flute'] = df[['flute_1', 'flute_2', 'flute_3']].mean(axis=1)
+# 垂直虚线
+ax.axvline(50,  color='black', linestyle='--', linewidth=2)
+ax.axvline(175, color='black', linestyle='--', linewidth=2)
 
-            # 绘制曲线，只用线条不用标记
-            plt.plot(df['cut'], df['avg_flute'], label=label, color=color, linewidth=5)
-        else:
-            print(f"文件 {file_name} 中缺少必要的列")
-    except Exception as e:
-        print(f"处理文件 {file_name} 时出错: {e}")
+# 轴范围与刻度
+ax.set_xlim(0, 325)
+ax.set_ylim(0, 225)
+ax.set_xticks(np.arange(0, 326, 25))
+ax.set_yticks(np.arange(0, 226, 25))
 
-# 在横坐标50和175处画出垂直黑色虚线
-# plt.axvline(x=50, color='black',  linestyle='--',  linewidth=2)
-# plt.axvline(x=175, color='black',  linestyle='--',  linewidth=2)
+# 三段文字
+ax.text(25, 140, 'Initial\nwear', ha='center', va='center', fontsize=22)
+ax.text(112.5, 155, 'Normal wear', ha='center', va='center', fontsize=22)
+ax.text(250, 200, 'Severe wear', ha='center', va='center', fontsize=22)
 
-# 添加图表标题和标签
-plt.xlabel('Cut Number', fontsize=16, fontfamily='Arial')
-plt.ylabel('VB Value of Tool(µm)', fontsize=16, fontfamily='Arial')
-# 设置横坐标刻度为每25个单位一个刻度
-plt.xticks(np.arange(0, 315, 25))  # 从0到250，每25个单位一个刻度
-plt.legend(fontsize=20)
+# 轴和图例外观
+for spine in ax.spines.values():
+    spine.set_linewidth(1.5)
+ax.tick_params(width=1.5, length=6)
+ax.set_xlabel('Cut Number')
+ax.set_ylabel('VB Value of Tool (µm)')
+ax.legend(loc='upper left', frameon=True, edgecolor='black')
 
-# 美化图表
-plt.tight_layout()
-
-# 保存图表
-plt.savefig('wear_comparison.png', dpi=300, bbox_inches='tight')
-
-# 显示图表
+fig.tight_layout()
+fig.savefig('wear_comparison.png', dpi=300, bbox_inches='tight')
 plt.show()

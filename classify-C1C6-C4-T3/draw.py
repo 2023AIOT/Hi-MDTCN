@@ -6,7 +6,7 @@ from scipy.interpolate import make_interp_spline
 import matplotlib as mpl
 
 # 从指定路径读取日志文件
-log_path = r"o9429"
+log_path = r"o9365"
 with open(log_path, 'r', encoding='utf-8') as f:
     log_text = f.read()
 

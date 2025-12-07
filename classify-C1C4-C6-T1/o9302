@@ -1,0 +1,99 @@
+C:\Users\fangzhaobo\.conda\envs\pytorch\python.exe D:\py\Hi-MDTCN\classify-C1C4-C6-T1\train.py 
+Using device: cuda
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU
+Epoch 1/20 | Train Loss=1.1888 Acc=0.2159 Prec=0.1456 Rec=0.3433 Spec=0.6434 AUC=0.4294 | Val   Loss=1.1215 Acc=0.1873 Prec=0.1263 Rec=0.3493 Spec=0.6551 AUC=0.4313
+  Time: Train=00:00:32, Eval=00:01:11, Total=00:01:44 | Elapsed=00:01:44
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1601.8MB
+  ✓ Saved best_model.pth
+----------------------------------------------------------------------------------------------------
+Epoch 2/20 | Train Loss=0.7070 Acc=0.4016 Prec=0.6331 Rec=0.3390 Spec=0.6695 AUC=0.7883 | Val   Loss=1.1668 Acc=0.4032 Prec=0.2191 Rec=0.3467 Spec=0.6732 AUC=0.7456
+  Time: Train=00:00:32, Eval=00:01:12, Total=00:01:44 | Elapsed=00:03:29
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+  ✓ Saved best_model.pth
+----------------------------------------------------------------------------------------------------
+Epoch 3/20 | Train Loss=0.4996 Acc=0.8016 Prec=0.5556 Rec=0.6369 Spec=0.8904 AUC=0.9432 | Val   Loss=1.1928 Acc=0.3968 Prec=0.1323 Rec=0.3333 Spec=0.6667 AUC=0.8315
+  Time: Train=00:00:32, Eval=00:01:28, Total=00:02:01 | Elapsed=00:05:30
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+----------------------------------------------------------------------------------------------------
+Epoch 4/20 | Train Loss=0.4232 Acc=0.8460 Prec=0.8910 Rec=0.7307 Spec=0.9129 AUC=0.9818 | Val   Loss=0.8937 Acc=0.6254 Prec=0.7616 Rec=0.6308 Spec=0.7975 AUC=0.8874
+  Time: Train=00:00:41, Eval=00:01:29, Total=00:02:10 | Elapsed=00:07:41
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+  ✓ Saved best_model.pth
+----------------------------------------------------------------------------------------------------
+Epoch 5/20 | Train Loss=0.3577 Acc=0.8968 Prec=0.9181 Rec=0.8493 Spec=0.9408 AUC=0.9875 | Val   Loss=0.6433 Acc=0.7524 Prec=0.8191 Rec=0.7860 Spec=0.8676 AUC=0.9534
+  Time: Train=00:00:39, Eval=00:01:30, Total=00:02:09 | Elapsed=00:09:50
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+  ✓ Saved best_model.pth
+----------------------------------------------------------------------------------------------------
+Epoch 6/20 | Train Loss=0.3229 Acc=0.8270 Prec=0.8747 Rec=0.7827 Spec=0.8989 AUC=0.9750 | Val   Loss=0.3403 Acc=0.9302 Prec=0.9288 Rec=0.8905 Spec=0.9626 AUC=0.9927
+  Time: Train=00:00:34, Eval=00:01:21, Total=00:01:56 | Elapsed=00:11:47
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+  ✓ Saved best_model.pth
+----------------------------------------------------------------------------------------------------
+Epoch 7/20 | Train Loss=0.2399 Acc=0.8794 Prec=0.9088 Rec=0.8967 Spec=0.9303 AUC=0.9843 | Val   Loss=0.3555 Acc=0.8952 Prec=0.8946 Rec=0.9120 Spec=0.9443 AUC=0.9836
+  Time: Train=00:00:33, Eval=00:01:29, Total=00:02:03 | Elapsed=00:13:50
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+----------------------------------------------------------------------------------------------------
+Epoch 8/20 | Train Loss=0.1490 Acc=0.8841 Prec=0.8846 Rec=0.9027 Spec=0.9386 AUC=0.9923 | Val   Loss=0.3436 Acc=0.8603 Prec=0.8406 Rec=0.8830 Spec=0.9390 AUC=0.9895
+  Time: Train=00:00:33, Eval=00:01:28, Total=00:02:01 | Elapsed=00:15:52
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+----------------------------------------------------------------------------------------------------
+Epoch 9/20 | Train Loss=0.1697 Acc=0.9016 Prec=0.8944 Rec=0.9173 Spec=0.9490 AUC=0.9962 | Val   Loss=0.3615 Acc=0.8603 Prec=0.8408 Rec=0.8830 Spec=0.9383 AUC=0.9861
+  Time: Train=00:00:47, Eval=00:01:43, Total=00:02:31 | Elapsed=00:18:23
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+----------------------------------------------------------------------------------------------------
+Epoch 10/20 | Train Loss=0.1356 Acc=0.9048 Prec=0.9231 Rec=0.9200 Spec=0.9454 AUC=0.9908 | Val   Loss=0.2864 Acc=0.9175 Prec=0.8988 Rec=0.9307 Spec=0.9602 AUC=0.9900
+  Time: Train=00:00:46, Eval=00:01:43, Total=00:02:30 | Elapsed=00:20:53
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+----------------------------------------------------------------------------------------------------
+Epoch 11/20 | Train Loss=0.1222 Acc=0.8222 Prec=0.8950 Rec=0.8487 Spec=0.8944 AUC=0.9684 | Val   Loss=0.7428 Acc=0.7651 Prec=0.8271 Rec=0.8027 Spec=0.8681 AUC=0.9633
+  Time: Train=00:00:45, Eval=00:01:44, Total=00:02:30 | Elapsed=00:23:23
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+----------------------------------------------------------------------------------------------------
+Epoch 12/20 | Train Loss=0.1413 Acc=0.8714 Prec=0.8833 Rec=0.8920 Spec=0.9296 AUC=0.9864 | Val   Loss=0.5221 Acc=0.8032 Prec=0.8165 Rec=0.8347 Spec=0.8994 AUC=0.9779
+  Time: Train=00:00:45, Eval=00:01:30, Total=00:02:15 | Elapsed=00:25:39
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+----------------------------------------------------------------------------------------------------
+Epoch 13/20 | Train Loss=0.1160 Acc=0.8048 Prec=0.8457 Rec=0.8363 Spec=0.8904 AUC=0.9701 | Val   Loss=0.6095 Acc=0.7937 Prec=0.8258 Rec=0.8267 Spec=0.8885 AUC=0.9683
+  Time: Train=00:00:35, Eval=00:01:28, Total=00:02:03 | Elapsed=00:27:42
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+----------------------------------------------------------------------------------------------------
+Epoch 14/20 | Train Loss=0.0991 Acc=0.8905 Prec=0.8934 Rec=0.9080 Spec=0.9411 AUC=0.9924 | Val   Loss=0.4030 Acc=0.8349 Prec=0.8297 Rec=0.8613 Spec=0.9204 AUC=0.9875
+  Time: Train=00:00:42, Eval=00:01:24, Total=00:02:07 | Elapsed=00:29:49
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+----------------------------------------------------------------------------------------------------
+Epoch 15/20 | Train Loss=0.0782 Acc=0.8222 Prec=0.8488 Rec=0.8507 Spec=0.9027 AUC=0.9788 | Val   Loss=0.5239 Acc=0.7683 Prec=0.7901 Rec=0.8053 Spec=0.8849 AUC=0.9771
+  Time: Train=00:00:33, Eval=00:01:35, Total=00:02:08 | Elapsed=00:31:58
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+----------------------------------------------------------------------------------------------------
+Epoch 16/20 | Train Loss=0.0736 Acc=0.8762 Prec=0.8953 Rec=0.8960 Spec=0.9306 AUC=0.9899 | Val   Loss=0.3880 Acc=0.8571 Prec=0.8543 Rec=0.8800 Spec=0.9272 AUC=0.9846
+  Time: Train=00:00:39, Eval=00:01:12, Total=00:01:52 | Elapsed=00:33:50
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+----------------------------------------------------------------------------------------------------
+Epoch 17/20 | Train Loss=0.0613 Acc=0.8571 Prec=0.8912 Rec=0.8804 Spec=0.9177 AUC=0.9808 | Val   Loss=0.4706 Acc=0.8381 Prec=0.8574 Rec=0.8640 Spec=0.9119 AUC=0.9794
+  Time: Train=00:00:32, Eval=00:01:12, Total=00:01:44 | Elapsed=00:35:35
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+----------------------------------------------------------------------------------------------------
+Epoch 18/20 | Train Loss=0.0637 Acc=0.8302 Prec=0.8602 Rec=0.8578 Spec=0.9048 AUC=0.9787 | Val   Loss=0.6468 Acc=0.8032 Prec=0.8420 Rec=0.8347 Spec=0.8910 AUC=0.9711
+  Time: Train=00:00:31, Eval=00:01:22, Total=00:01:54 | Elapsed=00:37:29
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+----------------------------------------------------------------------------------------------------
+Epoch 19/20 | Train Loss=0.0697 Acc=0.8429 Prec=0.8893 Rec=0.8680 Spec=0.9089 AUC=0.9759 | Val   Loss=0.7694 Acc=0.7492 Prec=0.8214 Rec=0.7893 Spec=0.8586 AUC=0.9583
+  Time: Train=00:00:39, Eval=00:01:29, Total=00:02:08 | Elapsed=00:39:37
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+----------------------------------------------------------------------------------------------------
+Epoch 20/20 | Train Loss=0.0495 Acc=0.8238 Prec=0.8435 Rec=0.8520 Spec=0.9053 AUC=0.9828 | Val   Loss=0.5576 Acc=0.7873 Prec=0.8190 Rec=0.8213 Spec=0.8860 AUC=0.9751
+  Time: Train=00:00:38, Eval=00:01:26, Total=00:02:05 | Elapsed=00:41:43
+  GPU: Allocated=43.5MB, Reserved=1916.0MB, Peak=1602.1MB
+----------------------------------------------------------------------------------------------------
+
+====================================================================================================
+Training completed!
+Total training time: 00:41:43 (2503.46 seconds)
+Average time per epoch: 00:02:05 (125.17 seconds)
+Final GPU usage - Allocated: 16.8MB, Peak: 1602.1MB
+====================================================================================================
+
+No test sets provided.
+
+Process finished with exit code 0

@@ -33,13 +33,48 @@ from scipy.signal import butter, filtfilt
 # scikit-learn metrics
 from sklearn.metrics import accuracy_score, precision_score, recall_score, \
                             roc_auc_score, confusion_matrix
+import time
+from datetime import datetime
+import psutil  # 可选，用于系统资源监控
+
 
 # 固定序列长度 & 分段数
 TARGET_LEN = 50000
 NUM_SEG    = 50
 SEG_LEN    = math.ceil(TARGET_LEN / NUM_SEG)
-OFFSET     = 5000  # 取尾部 OFFSET=5000，再往前裁剪 TARGET_LEN
+OFFSET     = 10000  # 取尾部 OFFSET=10000，再往前裁剪 TARGET_LEN
 
+
+def get_gpu_info(device):
+    """获取GPU使用信息"""
+    if device.type == 'cuda':
+        try:
+            # 显存使用情况（MB）
+            allocated = torch.cuda.memory_allocated(device) / 1024 ** 2
+            reserved = torch.cuda.memory_reserved(device) / 1024 ** 2
+            max_allocated = torch.cuda.max_memory_allocated(device) / 1024 ** 2
+
+            # GPU 设备信息
+            gpu_name = torch.cuda.get_device_name(device)
+
+            return {
+                'gpu_name': gpu_name,
+                'allocated_mb': allocated,
+                'reserved_mb': reserved,
+                'max_allocated_mb': max_allocated
+            }
+        except Exception as e:
+            return {'error': str(e)}
+    else:
+        return {'device': 'CPU'}
+
+
+def format_time(seconds):
+    """格式化时间显示"""
+    hours = int(seconds // 3600)
+    minutes = int((seconds % 3600) // 60)
+    secs = int(seconds % 60)
+    return f"{hours:02d}:{minutes:02d}:{secs:02d}"
 
 def set_seed(seed=42):
     """设置所有随机数生成器的种子，确保结果可复现"""
@@ -80,7 +115,7 @@ def preprocess_signal(data, fs):
     """
     out = data.copy()
     # 1) 低通滤波：力 + AE
-    b_lp, a_lp = design_butter('lowpass', 200, fs, order=4)
+    b_lp, a_lp = design_butter('lowpass', 1600, fs, order=4)
     for ch in [0, 1, 2]:
         out[:, ch] = filtfilt(b_lp, a_lp, out[:, ch])
     # 2) 带通滤波：振动
@@ -89,6 +124,42 @@ def preprocess_signal(data, fs):
         out[:, ch] = filtfilt(b_bp, a_bp, out[:, ch])
     return out
 
+
+# def preprocess_signal(data, fs):
+#     """
+#     对 7 通道原始信号做滤波去噪（基于最优滤波频率分析结果）：
+#       - 力信号 X轴 (ch0): 1200Hz 低通滤波
+#       - 力信号 Y轴 (ch1): 1200Hz 低通滤波
+#       - 力信号 Z轴 (ch2): 600Hz 低通滤波
+#       - 振动信号 (ch3-5): 50-8000Hz 带通滤波
+#       - 声发射 (ch6): 根据实际需求设置
+#
+#     data: np.ndarray, shape [N,7]
+#     fs: 采样率
+#     """
+#     from scipy.signal import filtfilt
+#
+#     out = data.copy()
+#
+#     # 1) 力信号 X轴 (ch0): 5000Hz 低通滤波
+#     b_lp_x, a_lp_x = design_butter('lowpass', 1200, fs, order=4)
+#     out[:, 0] = filtfilt(b_lp_x, a_lp_x, out[:, 0])
+#
+#     # 2) 力信号 Y轴 (ch1): 5000Hz 低通滤波
+#     b_lp_y, a_lp_y = design_butter('lowpass', 1200, fs, order=4)
+#     out[:, 1] = filtfilt(b_lp_y, a_lp_y, out[:, 1])
+#
+#     # 3) 力信号 Z轴 (ch2): 100-2000Hz 带通滤波
+#     b_bp_z, a_bp_z = design_butter('lowpass', 600, fs, order=4)
+#     out[:, 2] = filtfilt(b_bp_z, a_bp_z, out[:, 2])
+#
+#     # 4) 振动信号 (ch3-5): 10-10000Hz 带通滤波
+#     b_bp_vib, a_bp_vib = design_butter('bandpass', [50, 8000], fs, order=4)
+#     for ch in [3, 4, 5]:
+#         out[:, ch] = filtfilt(b_bp_vib, a_bp_vib, out[:, ch])
+#
+#     # 5) 声发射 (ch6): 可根据需要设置
+#     return out
 # ------------------ 模型组件 ------------------
 class ChannelAttentionBlock(nn.Module):
     def __init__(self, channels, k_size=3):
@@ -317,7 +388,10 @@ def collate_batch(batch):
 def train_one_epoch(model, loader, criterion, optimizer, device):
     model.train()
     total_loss = 0.0
-    for X, y in loader:
+    epoch_start = time.time()
+
+    for batch_idx, (X, y) in enumerate(loader):
+        batch_start = time.time()
         X, y = X.to(device), y.to(device)
         optimizer.zero_grad()
         logits = model(X)
@@ -325,7 +399,13 @@ def train_one_epoch(model, loader, criterion, optimizer, device):
         loss.backward()
         optimizer.step()
         total_loss += loss.item() * X.size(0)
-    return total_loss / len(loader.dataset)
+
+        batch_time = time.time() - batch_start
+        if batch_idx == 0:  # 只在第一个batch后记录GPU信息
+            gpu_info = get_gpu_info(device)
+
+    epoch_time = time.time() - epoch_start
+    return total_loss / len(loader.dataset), epoch_time, gpu_info
 
 def evaluate_loss(model, loader, criterion, device):
     model.eval()
@@ -379,7 +459,7 @@ def compute_metrics(model, loader, device):
 
 # ------------------ 主函数 ------------------
 def main():
-    set_seed(16)
+    set_seed(66)
     parser = argparse.ArgumentParser(
         description="Hierarchical DS-TCN PHM2010 三分类 Tool Wear Prediction")
     parser.add_argument("--base_path",  type=str, default=r"D:\\phm2010_dataset")
@@ -387,7 +467,7 @@ def main():
     parser.add_argument("--val_sets",   type=str, default="6")
     parser.add_argument("--test_sets",  type=str, default="")
     parser.add_argument("--batch_size", type=int, default=20)
-    parser.add_argument("--epochs",     type=int, default=30)
+    parser.add_argument("--epochs",     type=int, default=20)
     parser.add_argument("--lr",         type=float, default=1e-3)
     parser.add_argument("--num_workers",type=int, default=4)
     args = parser.parse_args()
@@ -411,19 +491,41 @@ def main():
                               collate_fn=collate_batch) if test_ds else None
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"Using device: {device}")
+    if device.type == 'cuda':
+        print(f"GPU: {torch.cuda.get_device_name(device)}")
+
     model = HierarchicalTCNClassifier().to(device)
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr, weight_decay=1e-5)
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
-                    optimizer, mode="min", factor=0.5, patience=5)
+        optimizer, mode="min", factor=0.5, patience=5)
 
     best_val_acc = 0.0
-    for epoch in range(1, args.epochs+1):
-        tr_loss = train_one_epoch(model, train_loader, criterion, optimizer, device)
+    total_train_time = 0.0
+
+    # 记录训练开始时间
+    training_start_time = time.time()
+
+    for epoch in range(1, args.epochs + 1):
+        epoch_start_time = time.time()
+
+        # 修改这里的调用，接收返回的时间信息
+        tr_loss, train_epoch_time, gpu_info = train_one_epoch(model, train_loader, criterion, optimizer, device)
+
+        # 评估时间
+        eval_start = time.time()
         tr_acc, tr_prec, tr_rec, tr_spec, tr_auc = compute_metrics(model, train_loader, device)
         val_loss = evaluate_loss(model, val_loader, criterion, device)
         val_acc, val_prec, val_rec, val_spec, val_auc = compute_metrics(model, val_loader, device)
+        eval_time = time.time() - eval_start
+
         scheduler.step(val_loss)
+
+        epoch_total_time = time.time() - epoch_start_time
+        total_train_time += epoch_total_time
+
+        # 打印详细信息
         print(
             f"Epoch {epoch}/{args.epochs} | "
             f"Train Loss={tr_loss:.4f} Acc={tr_acc:.4f} Prec={tr_prec:.4f} "
@@ -431,14 +533,42 @@ def main():
             f"Val   Loss={val_loss:.4f} Acc={val_acc:.4f} Prec={val_prec:.4f} "
             f"Rec={val_rec:.4f} Spec={val_spec:.4f} AUC={val_auc:.4f}"
         )
+
+        # 打印时间和GPU信息
+        print(
+            f"  Time: Train={format_time(train_epoch_time)}, "
+            f"Eval={format_time(eval_time)}, "
+            f"Total={format_time(epoch_total_time)} | "
+            f"Elapsed={format_time(total_train_time)}"
+        )
+
+        if device.type == 'cuda':
+            print(
+                f"  GPU: Allocated={gpu_info.get('allocated_mb', 0):.1f}MB, "
+                f"Reserved={gpu_info.get('reserved_mb', 0):.1f}MB, "
+                f"Peak={gpu_info.get('max_allocated_mb', 0):.1f}MB"
+            )
+
         if val_acc > best_val_acc:
             best_val_acc = val_acc
             torch.save(model.state_dict(), "best_model.pth")
-            print("Saved best_model.pth")
+            print("  ✓ Saved best_model.pth")
+        print("-" * 100)
 
-    model.load_state_dict(torch.load("best_model.pth", map_location=device))
-    tr_acc, tr_prec, tr_rec, tr_spec, tr_auc = compute_metrics(model, train_loader, device)
-    print(f"Training Metrics -> Acc={tr_acc:.4f}, Prec={tr_prec:.4f}, Recall={tr_rec:.4f}, Spec={tr_spec:.4f}, AUC={tr_auc:.4f}")
+    # 训练结束，打印总时间
+    total_time = time.time() - training_start_time
+    print(f"\n{'=' * 100}")
+    print(f"Training completed!")
+    print(f"Total training time: {format_time(total_time)} ({total_time:.2f} seconds)")
+    print(f"Average time per epoch: {format_time(total_time / args.epochs)} ({total_time / args.epochs:.2f} seconds)")
+
+    if device.type == 'cuda':
+        final_gpu_info = get_gpu_info(device)
+        print(f"Final GPU usage - Allocated: {final_gpu_info.get('allocated_mb', 0):.1f}MB, "
+              f"Peak: {final_gpu_info.get('max_allocated_mb', 0):.1f}MB")
+    print(f"{'=' * 100}\n")
+
+
     if test_loader:
         te_acc, te_prec, te_rec, te_spec, te_auc = compute_metrics(model, test_loader, device)
         print(f"Test Metrics     -> Acc={te_acc:.4f}, Prec={te_prec:.4f}, Recall={te_rec:.4f}, Spec={te_spec:.4f}, AUC={te_auc:.4f}")

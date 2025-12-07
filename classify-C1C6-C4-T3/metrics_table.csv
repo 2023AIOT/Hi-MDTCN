@@ -1,0 +1,6 @@
+Indicators,Stage,T1,Average
+Accuracy (%),-,0.9365,0.9365
+Precision (%),Initial,1.0000,1.0000
+Precision (%),Stable,0.9817,0.9817
+Recall (%),Severe,1.0000,1.0000
+Specificity (%),Severe,0.8971,0.8971

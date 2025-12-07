@@ -1,0 +1,2 @@
+mean_batch_time_ms,std_batch_time_ms,min_batch_time_ms,max_batch_time_ms,mean_sample_time_ms,std_sample_time_ms,min_sample_time_ms,max_sample_time_ms,throughput_samples_per_sec,total_timed_samples
+71.73193333333334,33.428378840772375,41.24519999999876,132.76549999999787,3.701166666666664,1.584293596687649,2.436594999999997,6.638274999999894,270.1850767775929,115

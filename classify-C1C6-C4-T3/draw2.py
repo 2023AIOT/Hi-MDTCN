@@ -5,7 +5,7 @@ import numpy as np
 import matplotlib as mpl
 
 # 从指定路径读取日志文件
-log_path = r"o9429"
+log_path = r"o9365"
 with open(log_path, 'r', encoding='utf-8') as f:
     log_text = f.read()
 
@@ -46,7 +46,7 @@ marker_style = 'o'       # 圆形标记
 marker_size = 10         # 标记大小
 
 # 创建两个子图
-fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(14, 12), sharex=True)
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
 
 # 第一个子图 - 损失
 ax1.set_ylabel('Loss', fontsize=30)
@@ -56,9 +56,9 @@ ax1.plot(epochs, train_loss, color=train_color, linewidth=5, marker=marker_style
 ax1.plot(epochs, val_loss, color=val_color, linewidth=5, marker=marker_style,
          markersize=marker_size, markerfacecolor=val_color, label='Test Loss')
 
-ax1.tick_params(axis='both', labelsize=30)
-ax1.set_ylim(0, 2.2)
-ax1.set_xlim(0, 30)
+ax1.tick_params(axis='both', labelsize=20)
+ax1.set_ylim(0, 1.6)
+ax1.set_xlim(0, 20)
 ax1.xaxis.set_major_locator(plt.MaxNLocator(integer=True))
 from matplotlib.ticker import MultipleLocator
 ax1.yaxis.set_major_locator(MultipleLocator(0.4))
@@ -74,9 +74,9 @@ ax2.plot(epochs, train_acc, color=train_color, linewidth=5, marker=marker_style,
 ax2.plot(epochs, val_acc, color=val_color, linewidth=5, marker=marker_style,
          markersize=marker_size, markerfacecolor=val_color, label='Test Accuracy')
 
-ax2.tick_params(axis='both', labelsize=30)
+ax2.tick_params(axis='both', labelsize=20)
 ax2.set_ylim(0.1, 1)
-ax2.set_xlim(0, 30)
+ax2.set_xlim(0, 20)
 ax2.xaxis.set_major_locator(plt.MaxNLocator(integer=True))
 ax2.legend(fontsize=25, loc='lower right', frameon=True)
 ax2.grid(False)

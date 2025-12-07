@@ -9,7 +9,7 @@ df = pd.read_csv("c_4_016.csv", header=None)
 # 2. 提取目标通道并做简单平滑（可选）
 force = df[0].values  # 以 x 方向切削力为例
 # 简单滑动平均平滑，窗口大小 window = 100 个采样点（可根据采样频率调整）
-window = 100
+window = 40
 force_smooth = np.convolve(force, np.ones(window)/window, mode="same")
 
 # 3. 设定阈值：静态阈值示例

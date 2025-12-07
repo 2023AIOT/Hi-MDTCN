@@ -16,7 +16,7 @@ plt.rcParams['legend.fontsize'] = 14
 # ================================
 # 1. Read CSV file and confirm the first column is force signal
 # ================================
-csv_path = "c_4_016.csv"   # Please change to your file path
+csv_path = "c_1_291.csv"   # Please change to your file path
 df = pd.read_csv(csv_path, header=None)
 
 # ================================
@@ -42,7 +42,7 @@ diff = np.diff(force_smooth)  # length N-1
 abs_diff = np.abs(diff)
 median_abs = np.median(abs_diff)
 std_abs = np.std(abs_diff)
-k = 1.5
+k = 0.2
 threshold = median_abs + k * std_abs
 print(f"median(|diff|)= {median_abs:.5f}, std(|diff|)= {std_abs:.5f}, threshold = {threshold:.5f}")
 
